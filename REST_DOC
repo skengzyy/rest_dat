@@ -1,0 +1,48 @@
+
+---
+
+### MidEng 7.1 REST & Datenformate
+
+**Projektstruktur:**
+
+**Warehouse-Daten:**  
+Für die Lagerverwaltung wurde eine Klasse entwickelt, die den Lagerstandort simuliert. Diese Klasse generiert die Lagerinformationen und stellt sie über eine REST-Schnittstelle bereit.
+
+**REST-Schnittstelle:**  
+Ein REST-Controller stellt zwei zentrale Endpunkte zur Verfügung. Die Schnittstelle ist so aufgebaut, dass der Client die Lager-ID in der URL übergibt (z. B. `/warehouse/001/json`). Dies ermöglicht eine flexible Erweiterung, sodass später problemlos mehrere Lagerstandorte simuliert werden können. Die Verbindung zwischen API und Simulation wird über eine Serviceklasse realisiert, die die Daten bereitstellt.
+
+- Im Browser wird die JSON-Ausgabe formatiert dargestellt.
+    
+- Eine zusätzliche Annotation ermöglicht die Ausgabe im XML-Format.
+    
+
+Die Daten umfassen unter anderem:
+
+- Standort-ID (z. B. `001`)
+    
+- Standortname (z. B. „Linz Bahnhof“)
+    
+- Adresse, Stadt, Land
+    
+- Zeitstempel der aktuellen Abfrage
+    
+- Eine Liste realistischer Produkte mit Name, Kategorie, Menge und Einheit
+    
+
+**Darstellung über HTML (Client-Seite):**  
+Für die Client-Darstellung wurde eine einfache HTML-Seite im Ordner `static/` implementiert, die automatisch vom eingebauten Webserver ausgeliefert wird.
+
+Die Seite bietet folgende Funktionen:
+
+- Anzeige der Simulationsergebnisse in einer übersichtlichen Tabelle, sortiert nach den Produkteigenschaften
+    
+- Abfrage der REST-API über jQuery
+    
+- Eingabefeld zur Filterung der Produkte nach Name
+    
+
+Der Schwerpunkt lag dabei auf einer funktionalen und klaren Darstellung, weniger auf Designaspekten.
+
+---
+
+
